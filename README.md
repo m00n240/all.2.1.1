@@ -14,12 +14,12 @@ https://m00n240.github.io/all.2.1.1/
 - JavaScript ES6+ (fetch, async/await, 구조분해 할당, 배열 메서드)
 - GitHub REST API
 - GitHub Pages
-- Google Fonts (Montserrat, Noto Sans KR)
+- Google Fonts (Noto Sans KR)
 - 외부 라이브러리 없음
 
 ## 디자인
 
-색은 흰색(#FFFFFF), 연회색(#F3F3F3), 코랄(#F0805D), 진한 회색(#323232), 베이지(#D1C1AA) 다섯 가지 팔레트를 기준으로 했습니다. 모서리가 크게 둥근 카드, 부드러운 그림자, 글자 간격이 넓은 제목으로 차분한 분위기를 냈고, Hero의 코랄 원과 접시 장식은 HTML 추가 없이 CSS `::before`, `::after`로 그렸습니다. 작은 글씨에 쓰는 코랄은 잘 읽히도록 조금 진한 색(#C4532F)을 썼습니다.
+#EEECF5, #9C93B1, #6C6082, #3E354E 네 가지 라벤더·보라 팔레트로 얼음처럼 차갑고 세련된 느낌을 냈습니다. 깊은 보라(#3E354E)를 버튼 같은 포인트에, 라벤더 그레이(#9C93B1)를 제목 밑줄과 hover 테두리 같은 작은 장식에 썼습니다. 카드·버튼은 위가 밝은 그라데이션과 안쪽 하이라이트(inset box-shadow), 겹친 그림자로 살짝 입체적이고 반질한 느낌을 냈습니다. 다크 모드는 아주 짙은 보라 바탕에 라벤더 그레이 포인트를 씁니다.
 
 ## 주요 기능
 
