@@ -1,72 +1,255 @@
 # 문지영 포트폴리오 웹사이트
 
-순수 HTML, CSS, JavaScript만으로 만든 반응형 자기소개 포트폴리오입니다.
-"사용자 이벤트 → 상태 변경 → 화면 업데이트" 흐름을 직접 구현하는 것을 목표로 했습니다.
+React 같은 프레임워크나 jQuery, Bootstrap 같은 라이브러리 없이 **순수 HTML, CSS, JavaScript만으로** 만든 반응형 자기소개 포트폴리오입니다.
 
-## 배포 URL
+이 과제의 핵심 목표는 화면을 예쁘게 만드는 것보다 **"사용자 이벤트 → 상태 변경 → 화면 업데이트"** 흐름을 직접 코드로 구현해 보는 것이었습니다. 그래서 다크 모드, 프로젝트 목록, 문의 폼을 모두 "상태(변수)를 먼저 바꾸고, 그 상태를 보고 화면을 다시 그리는" 같은 방식으로 만들었습니다.
 
-https://m00n240.github.io/all.2.1.1/
+- 배포 URL: https://m00n240.github.io/all.2.1.1/
+- 저장소: https://github.com/m00n240/all.2.1.1
 
-## 사용 기술
+---
 
-- HTML5 (시맨틱 마크업)
-- CSS3 (CSS 변수, Flexbox, Grid, 미디어 쿼리)
-- JavaScript ES6+ (fetch, async/await, 구조분해 할당, 배열 메서드)
-- GitHub REST API
-- GitHub Pages
-- Google Fonts (Noto Sans KR)
-- 외부 라이브러리 없음
+## 1. 실행 방법
 
-## 디자인
+- 배포 URL에 접속하면 바로 볼 수 있습니다.
+- 내 컴퓨터에서 볼 때는 VS Code에서 폴더를 열고, `index.html`을 오른쪽 클릭한 뒤 **Open with Live Server**로 엽니다.
 
-#EEECF5, #9C93B1, #6C6082, #3E354E 네 가지 라벤더·보라 팔레트로 얼음처럼 차갑고 세련된 느낌을 냈습니다. 깊은 보라(#3E354E)를 버튼 같은 포인트에, 라벤더 그레이(#9C93B1)를 제목 밑줄과 hover 테두리 같은 작은 장식에 썼습니다. 카드·버튼은 위가 밝은 그라데이션과 안쪽 하이라이트(inset box-shadow), 겹친 그림자로 살짝 입체적이고 반질한 느낌을 냈습니다. 다크 모드는 아주 짙은 보라 바탕에 라벤더 그레이 포인트를 씁니다.
+---
 
-## 주요 기능
+## 2. 사용 기술
 
-- 반응형 레이아웃: 모바일 퍼스트, 768px(태블릿)과 1024px(데스크톱) 브레이크포인트
-- 햄버거 메뉴: 모바일에서 메뉴를 열고 닫기 (`classList.toggle('active')`)
-- 부드러운 스크롤: 메뉴 클릭 시 해당 섹션으로 부드럽게 이동
-- 네비게이션 스타일 변경: 스크롤하면 헤더 배경색 변경
-- 맨 위로 버튼: 일정 거리 이상 스크롤하면 나타나고, 누르면 맨 위로 이동
-- 다크 모드: 토글 버튼으로 전환, 로컬스토리지에 저장되어 새로고침 후에도 유지
-- 스크롤 애니메이션: Intersection Observer로 섹션이 화면에 들어오면 나타남
-- 폼 유효성 검사: 필수값 검사, 이메일 형식 검사, 입력칸 아래 에러 메시지, 제출 시 성공 메시지
-- GitHub API 연동: 저장소 목록을 카드로 표시하고 로딩, 성공, 에러(재시도 버튼), 빈 상태를 각각 화면에 표시
+- **HTML5:** 시맨틱 태그(header, nav, main, section, article, footer), 접근성 속성(alt, label, aria-label)
+- **CSS3:** CSS 변수, Flexbox, Grid, 미디어 쿼리(모바일 퍼스트), transition, box-shadow
+- **JavaScript (ES6+):** const/let, 화살표 함수, 템플릿 리터럴, 구조분해 할당, map/filter/forEach, fetch, async/await, try/catch, Intersection Observer, localStorage
+- **GitHub REST API:** 내 저장소 목록 불러오기
+- **GitHub Pages:** 배포
+- **Google Fonts:** Noto Sans KR (과제에서 허용)
+- 외부 라이브러리와 프레임워크는 사용하지 않았습니다.
 
-### 보너스 과제
+---
 
-- 프로젝트 언어별 필터링 (`array.filter()`)
-- Hero 섹션 타이핑 효과
-- 시스템 다크 모드 감지 (`prefers-color-scheme`)
-
-## 기준값
-
-- 네비게이션 배경 변경: 스크롤 **60px** 이상
-- 맨 위로 버튼 표시: 스크롤 **300px** 이상
-- 스크롤 애니메이션 임계값(threshold): **0.2** (섹션이 20% 보이면 시작)
-
-## 상태 → 렌더링 흐름
-
-1. 다크 모드: 토글 버튼 클릭 → `theme` 상태 변경 → `renderTheme()`이 `data-theme` 속성을 바꿔 전체 색상 변경
-2. API 호출: 페이지 로드 또는 재시도 클릭 → `projectState.status`가 loading, success, error, empty 중 하나로 변경 → `renderProjects()`가 Projects 영역을 다시 그림
-3. 폼 입력: 입력 또는 제출 → `formState.errors` 변경 → `renderFormErrors()`가 에러 메시지 표시 또는 숨김
-4. 필터: 언어 버튼 클릭 → `projectState.filter` 변경 → 해당 언어의 프로젝트만 다시 그림
-
-## 폴더 구조
+## 3. 폴더 구조와 파일 역할
 
 ```
 all.2.1.1/
-├── index.html
+├── index.html        ← 페이지 뼈대 (내용과 구조)
 ├── css/
-│   └── style.css
+│   └── style.css     ← 모든 디자인 (색, 배치, 반응형, 다크 모드)
 ├── js/
-│   └── main.js
+│   └── main.js       ← 모든 동작 (클릭, 스크롤, 폼 검사, API 호출)
 ├── images/
-│   └── profile.svg
-└── screenshots/
+│   └── profile.svg   ← 프로필 이미지
+├── screenshots/      ← README용 화면 캡처
+└── README.md
 ```
 
-## 스크린샷
+HTML, CSS, JS를 파일별로 나눠서 **구조, 디자인, 동작**을 분리했습니다. HTML 안에는 `style="..."`이나 `onclick="..."`을 하나도 쓰지 않았습니다.
+
+---
+
+## 4. 화면 구성
+
+페이지는 위에서부터 다음 순서로 되어 있습니다.
+
+1. **Header / Nav:** 로고, 메뉴(About, Skills, Projects, Contact), 다크 모드 버튼, 모바일용 햄버거 버튼
+2. **Hero:** 첫 화면. 인사말이 한 글자씩 타이핑되고, 프로젝트와 연락처로 가는 버튼이 있습니다.
+3. **About:** 프로필 사진과 짧은 소개
+4. **Skills:** 사용할 수 있는 기술 목록 (HTML, CSS, JavaScript, Python, Java, C++, Kotlin, Git)
+5. **Projects:** GitHub API로 불러온 내 저장소 카드 목록과 언어별 필터
+6. **Contact:** 이름, 이메일, 메시지를 입력하는 문의 폼
+7. **Footer:** 저작권 표시와 GitHub 링크. 화면 오른쪽 아래에는 맨 위로 버튼이 있습니다.
+
+---
+
+## 5. HTML에서 구현한 것 (index.html)
+
+- **시맨틱 태그:** `div`만 쓰지 않고 역할에 맞는 태그를 썼습니다. 머리말은 `header`, 메뉴는 `nav`, 본문은 `main`, 각 영역은 `section`, 프로젝트 카드 하나는 `article`(JS에서 생성), 바닥글은 `footer`입니다.
+- **앵커 내비게이션:** 메뉴의 `href="#about"`처럼 `#아이디`로 각 섹션에 연결했습니다.
+- **이미지 alt:** 프로필 사진에 `alt="문지영 프로필 사진"`처럼 의미 있는 설명을 넣었습니다.
+- **label과 input 연결:** `<label for="email">`과 `<input id="email">`처럼 for와 id를 같게 맞췄습니다. 그래서 글자 "이메일"을 눌러도 입력칸이 선택됩니다.
+- **JS 연결:** `<script src="js/main.js" defer>`로 연결했습니다. `defer`가 있어서 HTML을 다 읽은 뒤에 JS가 실행되므로, JS에서 요소를 찾을 때 오류가 나지 않습니다.
+- **접근성:** 아이콘만 있는 버튼(다크 모드, 햄버거, 맨 위로)에는 `aria-label`을 넣어 화면 낭독기가 버튼 이름을 읽을 수 있게 했습니다.
+
+---
+
+## 6. CSS에서 구현한 것 (css/style.css)
+
+### CSS 변수와 다크 모드
+- `:root`에 색, 글꼴, 간격, 그림자를 변수로 모아 두었습니다. 예: `--color-bg`, `--color-text`, `--color-primary`
+- `[data-theme="dark"]`에서는 **같은 변수 이름에 어두운 값만 다시 넣었습니다.**
+- 그래서 JS는 `<html>`에 `data-theme="dark"`를 붙이기만 하면 되고, 페이지 전체 색이 한 번에 바뀝니다. 색을 하나하나 바꾸는 코드가 필요 없습니다.
+
+### Flexbox와 Grid
+- **Flexbox (한 줄로 나란히 놓을 때):** 내비게이션(로고 왼쪽, 메뉴 오른쪽), Hero 버튼, Skills 목록, About(사진과 글)에 썼습니다.
+- **Grid (카드를 바둑판처럼 놓을 때):** 프로젝트 카드 목록에 `grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))`를 썼습니다.
+  - `minmax(260px, 1fr)`: 카드는 최소 260px이고, 남는 공간은 똑같이 나눠 가집니다.
+  - `auto-fit`: 화면 너비에 들어가는 만큼 열 개수가 자동으로 정해집니다. 그래서 미디어 쿼리 없이도 모바일은 1열, 넓은 화면은 2~3열이 됩니다.
+
+### 반응형 (모바일 퍼스트)
+- 기본 CSS는 **모바일 화면 기준**으로 작성하고, 화면이 넓어지면 `@media (min-width: ...)`로 덮어썼습니다.
+- **768px 이상 (태블릿):** 햄버거 버튼을 숨기고 메뉴를 가로로 보여 줍니다. About은 사진과 글이 나란히 놓이게 바꿉니다.
+- **1024px 이상 (데스크톱):** 제목 글자를 더 크게 합니다.
+- 모바일에서는 메뉴가 숨겨져 있다가 `.nav-menu.active`일 때만 보입니다.
+
+### hover, transition, box-shadow
+- 버튼, 카드, 기술 태그에 마우스를 올리면 살짝 위로 떠오르고(`transform: translateY`) 그림자가 진해집니다.
+- 모든 변화에 `transition`을 넣어 툭 바뀌지 않고 부드럽게 바뀝니다.
+- 카드에는 `box-shadow`로 그림자를 넣었습니다.
+
+### 디자인
+- **색:** #EEECF5, #9C93B1, #6C6082, #3E354E 네 가지 라벤더·보라 팔레트로 차분하고 세련된 느낌을 냈습니다.
+  - 깊은 보라(#3E354E)는 버튼 같은 포인트에 썼습니다.
+  - 라벤더 그레이(#9C93B1)는 제목 밑줄과 hover 테두리 같은 작은 장식에 썼습니다.
+- **입체감과 광택:** 카드와 버튼은 위가 밝고 아래가 살짝 어두운 그라데이션을 썼습니다. 여기에 안쪽 위 하이라이트(`inset box-shadow`)와 여러 겹의 그림자를 더해 살짝 입체적이고 반질한 느낌을 냈습니다. 입력칸은 반대로 안쪽 그림자를 넣어 들어간 느낌을 냈습니다.
+- **다크 모드:** 아주 짙은 보라 바탕에 라벤더 그레이 포인트를 씁니다.
+
+---
+
+## 7. JavaScript에서 구현한 것 (js/main.js)
+
+main.js는 기능별로 번호를 붙여 나눠 두었습니다.
+
+1. 설정값과 요소 찾기
+2. 다크 모드
+3. 햄버거 메뉴
+4. 부드러운 스크롤
+5. 스크롤 이벤트
+6. 스크롤 애니메이션
+7. 타이핑 효과
+8. 폼 검사
+9. GitHub API
+
+### 공통 규칙
+- `var`는 쓰지 않고 `const`와 `let`만 썼습니다. 바뀌지 않는 값은 `const`, 바뀌는 상태만 `let`입니다.
+- 모든 이벤트는 HTML의 `onclick`이 아니라 JS의 `addEventListener`로 연결했습니다.
+- 요소는 `querySelector` / `querySelectorAll`로 찾았습니다.
+- 글자를 바꿀 때는 `textContent`, 카드처럼 HTML을 통째로 넣을 때는 `innerHTML`을 썼습니다.
+- 화면 모양은 `classList.add` / `remove` / `toggle`로 클래스를 붙이고 떼서 바꿨습니다. 스타일을 JS에서 직접 바꾸지 않고 CSS에 맡겼습니다.
+
+### ① 햄버거 메뉴 (click 이벤트)
+- 햄버거 버튼을 누르면 `navMenu.classList.toggle("active")`로 메뉴를 열고 닫습니다.
+- 버튼 모양도 ☰ ↔ ✕로 바뀌고, `aria-expanded` 값도 같이 바꿉니다.
+- 메뉴 항목을 누르면 `closeMenu()`로 메뉴가 자동으로 닫힙니다.
+
+### ② 부드러운 스크롤 (click + preventDefault)
+- `#`으로 시작하는 모든 링크에 클릭 이벤트를 걸었습니다.
+- `event.preventDefault()`로 원래 동작(해당 위치로 순간 이동)을 막습니다.
+- 대신 `scrollIntoView({ behavior: "smooth" })`로 부드럽게 이동합니다.
+
+### ③ 스크롤 이벤트 (scroll 이벤트)
+- 스크롤할 때마다 `handleScroll()`이 `window.scrollY`(내려간 거리)를 확인합니다.
+- **60px**보다 많이 내려가면 헤더에 `.scrolled`를 붙여 배경색과 그림자가 생깁니다. 처음엔 투명해서 Hero와 자연스럽게 이어지고, 내리면 글자가 잘 보이게 배경이 생깁니다.
+- **300px**보다 많이 내려가면 맨 위로 버튼에 `.show`를 붙여 나타나게 합니다. 이 버튼을 누르면 `scrollTo({ top: 0, behavior: "smooth" })`로 맨 위로 올라갑니다.
+- 새로고침했을 때 이미 아래에 있는 경우를 대비해 처음에도 한 번 실행합니다.
+
+### ④ 스크롤 애니메이션 (Intersection Observer)
+- 섹션마다 `.reveal` 클래스를 붙여 처음에는 투명하고 조금 아래에 있게 했습니다.
+- `IntersectionObserver`가 섹션이 화면에 **20%(threshold 0.2)** 들어온 것을 감지하면 `.visible`을 붙여 나타나게 합니다.
+- 0.2로 정한 이유: 값이 너무 작으면 거의 안 보일 때 애니메이션이 끝나 버리고, 너무 크면 한참 내려야 나타나서 0.2가 자연스러웠습니다.
+- 한 번 나타난 섹션은 `unobserve`로 감시를 멈춰서 불필요한 계산을 줄였습니다.
+
+### ⑤ 다크 모드 (click + localStorage)
+- 처음 테마는 다음 순서로 정합니다. ① localStorage에 저장된 값 → ② 없으면 컴퓨터의 다크 모드 설정(`prefers-color-scheme`) → ③ 그것도 아니면 라이트
+- 버튼을 누르면 `theme` 상태를 바꾸고, `localStorage`에 저장하고, `renderTheme()`으로 화면에 반영합니다.
+- 그래서 **새로고침해도 고른 테마가 유지됩니다.**
+
+### ⑥ 폼 유효성 검사 (submit + input + preventDefault)
+- **submit 이벤트:** 제출하면 `event.preventDefault()`로 페이지가 새로고침되는 것을 막고 세 칸을 검사합니다.
+- **검사 내용:**
+  - 이름과 메시지: 비어 있으면 안 됩니다. 공백만 있는 것도 비어 있는 것으로 봅니다(`trim()`).
+  - 이메일: 비어 있으면 안 되고, `글자@글자.글자` 형식이어야 합니다(정규식 사용).
+- **에러 표시:** 틀린 칸 바로 아래에 에러 문구가 나오고, 입력칸 테두리가 빨갛게 바뀝니다(`.invalid`). 커서는 첫 번째로 틀린 칸으로 이동합니다.
+- **input 이벤트:** 한 번 제출을 누른 뒤부터는 입력할 때마다 다시 검사해서, 고치면 에러가 바로 사라집니다.
+- **성공:** 모두 맞으면 "○○님, 메시지가 전송되었습니다. 감사합니다!" 메시지를 보여 주고 폼을 비웁니다.
+- 브라우저 기본 검사 말풍선 대신 직접 만든 검사를 보여 주려고 form에 `novalidate`를 넣었습니다.
+
+### ⑦ GitHub API 연동 (fetch + async/await)
+- 페이지가 열리면 `fetchRepos()`가 `https://api.github.com/users/m00n240/repos`에 요청을 보냅니다.
+- `async/await`로 응답을 기다리고, `try/catch`로 에러를 잡습니다.
+- 받은 데이터에서 필요한 값(이름, 주소, 설명, 언어, 별 개수, 수정일)만 구조분해 할당으로 꺼내 정리합니다.
+- **화면 상태 4가지를 모두 따로 보여 줍니다.**
+  - **로딩:** 빙글빙글 도는 스피너와 "로딩 중..."
+  - **성공:** 저장소 카드 목록. `map()`으로 저장소 하나하나를 카드 HTML로 바꿉니다.
+  - **에러:** "프로젝트를 불러올 수 없습니다"와 그 이유, 그리고 **다시 시도** 버튼. 누르면 다시 요청합니다.
+  - **빈 상태:** 저장소가 하나도 없으면 "표시할 프로젝트가 없습니다"
+- **에러 처리에서 신경 쓴 점**
+  - `fetch`는 403, 404 응답이 와도 에러로 처리하지 않습니다. 그래서 `response.ok`를 직접 확인했습니다.
+  - **403:** GitHub API는 로그인 없이 시간당 60번까지만 요청할 수 있습니다. 이 한도를 넘었다는 안내를 보여 줍니다.
+  - **404:** 사용자를 찾을 수 없다는 안내를 보여 줍니다.
+  - **인터넷이 끊긴 경우(TypeError):** "네트워크 연결을 확인해 주세요."를 보여 줍니다.
+- **보안:** 저장소 설명처럼 외부에서 온 글은 `escapeHTML()`로 `<`, `>` 같은 문자를 바꾼 뒤에 `innerHTML`에 넣었습니다. 설명에 HTML 코드가 들어 있어도 실행되지 않게 하기 위해서입니다.
+
+---
+
+## 8. 상태 → 렌더링 흐름 (과제 핵심)
+
+모든 기능을 **"이벤트가 일어나면 → 상태(변수)를 바꾸고 → render 함수가 상태를 보고 화면을 그린다"** 순서로 만들었습니다. 화면을 여기저기 직접 고치지 않고, 항상 상태만 바꾸고 화면은 render 함수에 맡깁니다.
+
+1. **다크 모드**
+   - 이벤트: 다크 모드 버튼 클릭
+   - 상태: `theme` ("light" ↔ "dark")
+   - 렌더: `renderTheme()`이 `<html>`의 `data-theme`과 버튼 아이콘(🌙/☀️)을 바꿈
+2. **GitHub 프로젝트 목록**
+   - 이벤트: 페이지 로드, 다시 시도 버튼 클릭
+   - 상태: `projectState.status` ("loading" / "success" / "error" / "empty")
+   - 렌더: `renderProjects()`가 상태에 맞는 화면(스피너, 카드, 에러, 빈 메시지)을 그림
+   - 상태는 항상 `setProjectState()`로만 바꿉니다. 이 함수가 상태를 바꾼 뒤 자동으로 `renderProjects()`를 부릅니다.
+3. **언어 필터 (보너스)**
+   - 이벤트: 언어 버튼 클릭
+   - 상태: `projectState.filter` ("All", "JavaScript", "Python" …)
+   - 렌더: `renderProjects()`가 `filter()`로 그 언어의 저장소만 골라 다시 그리고, 선택한 버튼에 `.active`를 붙임
+   - 필터 버튼은 데이터를 받은 뒤에 만들어집니다. 그래서 부모(`#filter-bar`)에 이벤트를 한 번만 걸고, `closest()`로 어떤 버튼이 눌렸는지 찾았습니다(이벤트 위임).
+4. **문의 폼**
+   - 이벤트: 제출(submit), 입력(input)
+   - 상태: `formState.errors` (칸마다 에러 문구, 문제없으면 빈 문자열)
+   - 렌더: `renderFormErrors()`가 에러 문구와 빨간 테두리를 표시하거나 숨김
+
+---
+
+## 9. 기준값 정리
+
+- **네비게이션 배경 변경:** 스크롤 **60px** 이상 (`NAV_SCROLL_THRESHOLD`)
+- **맨 위로 버튼 표시:** 스크롤 **300px** 이상 (`TOP_BUTTON_THRESHOLD`)
+- **스크롤 애니메이션 threshold:** **0.2** (섹션이 20% 보이면 시작, `REVEAL_THRESHOLD`)
+- **반응형 기준:** **768px** (태블릿), **1024px** (데스크톱)
+- **타이핑 속도:** 한 글자에 **100ms** (`TYPING_SPEED`)
+
+숫자들은 main.js 맨 위에 상수로 모아 두었습니다. 값을 바꾸고 싶으면 그곳 한 군데만 고치면 됩니다.
+
+---
+
+## 10. 보너스 과제
+
+- **프로젝트 언어별 필터링:** 저장소 언어 목록을 중복 없이 뽑아(`new Set`) 버튼으로 만들고, 클릭하면 `filter()`로 걸러서 보여 줍니다.
+- **타이핑 효과:** Hero 제목의 `data-text` 문장을 `setTimeout`으로 0.1초마다 한 글자씩 보여 주고, 끝나면 커서가 잠시 깜빡이다 사라집니다. 화면 낭독기에는 `aria-label`로 전체 문장을 알려 줍니다.
+- **시스템 다크 모드 감지:** 처음 방문할 때 컴퓨터가 다크 모드면 자동으로 다크 테마로 시작합니다(`prefers-color-scheme`). 버튼으로 직접 고른 적이 없다면, 시스템 설정이 바뀔 때도 따라갑니다.
+
+---
+
+## 11. 과제 요구사항 체크리스트
+
+- [x] 폴더 구조: index.html, css/, js/, images/
+- [x] 시맨틱 태그: header, nav, main, section, article, footer
+- [x] 섹션: Hero, About, Skills, Projects, Contact, Footer
+- [x] 앵커 내비게이션, 의미 있는 alt, label for–id 연결
+- [x] CSS 변수(:root)와 다크 모드 변수([data-theme="dark"])
+- [x] Flexbox 내비게이션, Grid 카드(auto-fit, minmax)
+- [x] 모바일 퍼스트, 768px·1024px 브레이크포인트, 모바일 햄버거 메뉴
+- [x] 버튼·카드 hover와 transition, 카드 box-shadow
+- [x] defer, const/let만 사용, onclick 없이 addEventListener
+- [x] querySelector/All, textContent/innerHTML, classList add/remove/toggle
+- [x] click, submit, scroll, input 이벤트와 preventDefault
+- [x] 햄버거 토글, 부드러운 스크롤, 맨 위로 버튼(300px), 네비 배경 변경(60px)
+- [x] 다크 모드 localStorage 저장, Intersection Observer(threshold 0.2)
+- [x] 폼 검사(필수값, 이메일 형식, 칸 옆 에러, 성공 메시지)
+- [x] 화살표 함수, 템플릿 리터럴, 구조분해 할당, map/filter/forEach
+- [x] fetch + async/await, 로딩·성공·에러(재시도)·빈 상태, try/catch, 403 처리
+- [x] 상태 → 렌더링 흐름 3개 이상 (4개 구현)
+- [x] 인라인 style 없음, 최신 Chrome에서 동작
+
+---
+
+## 12. 스크린샷
 
 ### 데스크톱
 ![데스크톱 화면](screenshots/desktop.png)
