@@ -1,5 +1,6 @@
 /* =========================================================
-   main.js
+   main.js : 페이지의 "동작"만 담당
+   (구조는 index.html, 디자인은 css/style.css)
    핵심 흐름: 사용자 이벤트 → 상태 변경 → 화면 업데이트(render)
    ★ var 대신 const / let만 사용
    ★ HTML에 onclick 대신 addEventListener 사용
@@ -37,7 +38,10 @@ const formSuccess = document.querySelector("#form-success");
    이벤트(버튼 클릭) → 상태(theme) 변경 → 화면(data-theme) 변경
    ========================================================= */
 
-// 처음 테마 정하기: 저장된 값 → 없으면 시스템 설정(보너스) → 없으면 light
+// 처음 테마 정하기 (위에서부터 먼저 해당하는 것을 사용)
+//   1순위: localStorage에 저장된 값 (사용자가 버튼으로 직접 고른 테마)
+//   2순위: 컴퓨터의 다크 모드 설정 (prefers-color-scheme, 보너스)
+//   3순위: 둘 다 없으면 "light"
 const getInitialTheme = () => {
   const savedTheme = localStorage.getItem(THEME_KEY);
   if (savedTheme) return savedTheme;
@@ -190,12 +194,12 @@ const formState = {
 const validateField = (fieldName, value) => {
   const trimmed = value.trim();
 
-  if (fieldName === "name" && !trimmed) return "이름을 입력해 주세요.";
+  if (fieldName === "name" && !trimmed) return "이름을 입력하세요.";
   if (fieldName === "email") {
-    if (!trimmed) return "이메일을 입력해 주세요.";
-    if (!EMAIL_PATTERN.test(trimmed)) return "이메일 형식이 올바르지 않아요. (예: name@email.com)";
+    if (!trimmed) return "이메일을 입력하세요.";
+    if (!EMAIL_PATTERN.test(trimmed)) return "이메일 형식이 아닙니다.";
   }
-  if (fieldName === "message" && !trimmed) return "메시지를 입력해 주세요.";
+  if (fieldName === "message" && !trimmed) return "메시지를 입력하세요.";
   return "";
 };
 
@@ -259,8 +263,13 @@ contactForm.addEventListener("submit", (event) => {
    ========================================================= */
 
 // 상태
+// 프로젝트 영역의 상태 (이 객체 하나만 보고 화면을 그림)
+//   status       : 지금 어떤 화면인지 → "loading" | "success" | "error" | "empty"
+//   repos        : API에서 받아 정리한 저장소 목록
+//   filter       : 선택한 언어 버튼 ("All"이면 전체)
+//   errorMessage : 에러 화면에 보여 줄 이유
 let projectState = {
-  status: "loading", // "loading" | "success" | "error" | "empty"
+  status: "loading",
   repos: [],
   filter: "All",
   errorMessage: "",
@@ -281,6 +290,10 @@ const escapeHTML = (text) =>
     .replaceAll('"', "&quot;");
 
 // 저장소 하나 → 카드 HTML (템플릿 리터럴)
+// 입력: fetchRepos()에서 정리한 저장소 객체 하나
+//   { name: 저장소 이름(문자열), url: 저장소 주소(문자열), description: 설명(문자열 또는 null),
+//     language: 주 언어(문자열 또는 null), stars: 별 개수(숫자), updatedAt: 수정일(ISO 날짜 문자열) }
+// 출력: <article class="project-card"> ... </article> 문자열
 const createProjectCard = ({ name, url, description, language, stars, updatedAt }) => `
   <article class="project-card">
     <h3 class="project-name">
@@ -328,7 +341,7 @@ const renderProjects = () => {
     projectList.innerHTML = `
       <div class="status-box">
         <div class="spinner"></div>
-        <p>로딩 중...</p>
+        <p>불러오는 중...</p>
       </div>
     `;
     return;
@@ -379,13 +392,18 @@ const fetchRepos = async () => {
       `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`
     );
 
-    // fetch는 403, 404여도 에러를 던지지 않으므로 직접 확인
+    // [오류 종류별 메시지 기준]
+    // fetch는 서버가 403, 404로 답해도 에러를 던지지 않으므로 response.ok로 직접 확인한다.
+    //   403        : 로그인 없이 쓰는 GitHub API의 요청 한도(시간당 60회)를 넘음
+    //   404        : 사용자(GITHUB_USERNAME)를 찾을 수 없음
+    //   그 밖의 코드 : 서버 응답 오류 + 상태 코드 표시
+    //   TypeError  : 서버에 닿지도 못함(인터넷 끊김 등) → 아래 catch에서 처리
     if (!response.ok) {
       if (response.status === 403) {
-        throw new Error("GitHub API 요청 한도(시간당 60회)를 넘었어요. 잠시 후 다시 시도해 주세요.");
+        throw new Error("요청 한도 초과. 잠시 후 다시 시도하세요.");
       }
       if (response.status === 404) {
-        throw new Error("GitHub 사용자를 찾을 수 없어요.");
+        throw new Error("GitHub 사용자를 찾을 수 없습니다.");
       }
       throw new Error(`서버 응답 오류 (${response.status})`);
     }
@@ -411,7 +429,7 @@ const fetchRepos = async () => {
     // TypeError = 인터넷이 끊기는 등 요청 자체가 실패한 경우
     setProjectState({
       status: "error",
-      errorMessage: error instanceof TypeError ? "네트워크 연결을 확인해 주세요." : error.message,
+      errorMessage: error instanceof TypeError ? "네트워크 연결을 확인하세요." : error.message,
     });
   }
 };
