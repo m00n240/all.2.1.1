@@ -4,21 +4,25 @@
    - 다크 모드는 [data-theme="dark"]에서 값만 바꿔 끼움
    ========================================================= */
 :root {
-  /* 색: 흰 도자기 + 연한 파랑 느낌 */
-  --color-bg: #f5f6f8;            /* 페이지 배경 (아주 연한 회색) */
-  --color-bg-soft: #eceef3;       /* 큰 패널 배경 */
-  --color-card: #ffffff;          /* 카드, 버튼 배경 */
-  --color-text: #3e4a62;          /* 본문 글자 (파란빛 회색) */
-  --color-text-soft: #8b94a7;     /* 흐린 글자 */
-  --color-primary: #6a8bd4;       /* 포인트 색 (연한 파랑) */
-  --color-primary-hover: #5274c0;
-  --color-primary-soft: #e4ebfa;  /* 선택된 항목 배경 (아주 연한 파랑) */
-  --color-border: #e2e5ec;
-  --color-error: #d65a5a;
-  --color-success: #3f9b6b;
-  --color-header-scrolled: rgba(245, 246, 248, 0.9);
-  --shadow: 0 8px 24px rgba(106, 139, 212, 0.12);
-  --shadow-hover: 0 16px 36px rgba(106, 139, 212, 0.22);
+  /* 색: 팔레트 5색(#FFFFFF, #F3F3F3, #F0805D, #323232, #D1C1AA) 기준 */
+  --color-bg: #f3f3f3;            /* 페이지 배경 (팔레트 연회색) */
+  --color-bg-soft: #ece6dd;       /* 큰 패널 배경 (베이지를 연하게) */
+  --color-card: #ffffff;          /* 카드 배경 (팔레트 흰색) */
+  --color-text: #323232;          /* 본문·제목 글자 (팔레트 진한 회색) */
+  --color-text-soft: #6b6661;     /* 흐린 글자 */
+  --color-primary: #f0805d;       /* 포인트 색 (팔레트 코랄): 면, 장식, 테두리 */
+  --color-primary-text: #c4532f;  /* 코랄 글자: 작은 글씨도 잘 읽히게 조금 진하게 */
+  --color-primary-soft: #fce6de;  /* 선택된 항목 배경 (아주 연한 코랄) */
+  --color-on-primary: #323232;    /* 코랄 바탕 위 글자 */
+  --color-accent: #d1c1aa;        /* 보조 색 (팔레트 베이지) */
+  --color-btn-bg: #323232;        /* 기본 버튼 바탕 */
+  --color-btn-text: #ffffff;      /* 기본 버튼 글자 */
+  --color-border: #e3ddd4;
+  --color-error: #d14b3c;
+  --color-success: #3f8f5e;
+  --color-header-scrolled: rgba(243, 243, 243, 0.92);
+  --shadow: 0 8px 24px rgba(50, 50, 50, 0.08);
+  --shadow-hover: 0 16px 36px rgba(50, 50, 50, 0.16);
 
   /* 폰트 */
   --font-heading: "Montserrat", "Noto Sans KR", sans-serif;
@@ -42,18 +46,22 @@
 
 /* 다크 모드용 변수: html에 data-theme="dark"가 붙으면 이 값으로 바뀜 */
 [data-theme="dark"] {
-  --color-bg: #131925;
-  --color-bg-soft: #1a2130;
-  --color-card: #222b3c;
-  --color-text: #dfe6f3;
-  --color-text-soft: #95a1b9;
-  --color-primary: #9db6ef;
-  --color-primary-hover: #bccdf6;
-  --color-primary-soft: #2b3752;
-  --color-border: #2f394c;
-  --color-error: #ef8b8b;
-  --color-success: #7fd3a6;
-  --color-header-scrolled: rgba(19, 25, 37, 0.9);
+  --color-bg: #1f1e1d;
+  --color-bg-soft: #2a2826;
+  --color-card: #323232;          /* 팔레트 진한 회색을 카드로 */
+  --color-text: #f3f3f3;          /* 팔레트 연회색을 글자로 */
+  --color-text-soft: #b8ad9e;     /* 베이지 쪽 흐린 글자 */
+  --color-primary: #f0805d;
+  --color-primary-text: #f59c7f;  /* 어두운 바탕에서는 밝은 코랄 */
+  --color-primary-soft: #4a3229;
+  --color-on-primary: #323232;
+  --color-accent: #d1c1aa;
+  --color-btn-bg: #f3f3f3;
+  --color-btn-text: #323232;
+  --color-border: #3d3a37;
+  --color-error: #f08a7c;
+  --color-success: #82c99c;
+  --color-header-scrolled: rgba(31, 30, 29, 0.92);
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.5);
 }
@@ -133,7 +141,7 @@ section {
   font-weight: 600;
   font-size: 1.05rem;
   letter-spacing: var(--letter-wide);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* 모바일: 메뉴는 숨겨 두고 햄버거로 열기 */
@@ -166,7 +174,7 @@ section {
 }
 
 .nav-link:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .nav-buttons {
@@ -180,7 +188,7 @@ section {
   border: none;
   border-radius: 50%;
   background-color: var(--color-card);
-  color: var(--color-primary);
+  color: var(--color-text);
   font-size: 1.05rem;
   cursor: pointer;
   box-shadow: var(--shadow);
@@ -210,27 +218,29 @@ section {
     background-color var(--transition), color var(--transition);
 }
 
-/* 기본 버튼: 흰 바탕 + 파란 글씨 + 부드러운 그림자 */
+/* 기본 버튼: 진한 회색 바탕 + 흰 글씨. 마우스를 올리면 코랄로 */
 .btn-primary {
-  background-color: var(--color-card);
-  color: var(--color-primary);
+  background-color: var(--color-btn-bg);
+  color: var(--color-btn-text);
   box-shadow: var(--shadow);
 }
 
 .btn-primary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
 }
 
-/* 보조 버튼: 연한 파랑 바탕 */
+/* 보조 버튼: 연한 코랄 바탕 */
 .btn-outline {
   background-color: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .btn-outline:hover {
   background-color: var(--color-primary);
-  color: var(--color-card);
+  color: var(--color-on-primary);
   transform: translateY(-3px);
 }
 
@@ -255,7 +265,7 @@ section {
   box-shadow: var(--shadow);
 }
 
-/* 장식 1: 연한 파랑 달(원). 모바일에서는 오른쪽 위 구석에 작게 */
+/* 장식 1: 코랄 달(원). 모바일에서는 오른쪽 위 구석에 작게 */
 .hero::before {
   content: "";
   position: absolute;
@@ -264,7 +274,7 @@ section {
   top: 12%;
   right: -70px;
   border-radius: 50%;
-  background-color: var(--color-primary-soft);
+  background-color: var(--color-primary);
 }
 
 /* 장식 2: 달을 받치는 흰 접시. 데스크톱에서만 보임 */
@@ -289,7 +299,7 @@ section {
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: var(--letter-wide);
-  color: var(--color-primary);
+  color: var(--color-text);
   min-height: 2.8em; /* 타이핑 중에 높이가 흔들리지 않게 */
 }
 
@@ -334,7 +344,7 @@ section {
   font-size: 1.8rem;
   font-weight: 600;
   letter-spacing: var(--letter-wide);
-  color: var(--color-primary);
+  color: var(--color-text);
   margin-bottom: var(--space-lg);
 }
 
@@ -398,7 +408,7 @@ section {
 .skill:hover {
   transform: translateY(-3px);
   background-color: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* =========================================================
@@ -426,11 +436,11 @@ section {
   transition: background-color var(--transition), color var(--transition);
 }
 
-/* 선택된 필터: 연한 파랑 바탕 (참고 이미지의 선택된 상품처럼) */
+/* 선택된 필터: 연한 코랄 바탕 */
 .filter-btn:hover,
 .filter-btn.active {
   background-color: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* 카드들을 담는 큰 연회색 패널 */
@@ -465,7 +475,7 @@ section {
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   word-break: break-all;
 }
 
@@ -576,10 +586,9 @@ section {
   color: var(--color-error);
 }
 
-/* 폼 안의 보내기 버튼은 흰 카드 위라서 연파랑 바탕으로 */
+/* 폼 안의 보내기 버튼은 오른쪽 끝에 */
 .contact-form .btn-primary {
   align-self: flex-end;
-  background-color: var(--color-primary-soft);
 }
 
 .success-message {
@@ -614,7 +623,7 @@ section {
 }
 
 .social-links a:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* =========================================================
@@ -628,8 +637,8 @@ section {
   height: 48px;
   border: none;
   border-radius: 50%;
-  background-color: var(--color-card);
-  color: var(--color-primary);
+  background-color: var(--color-btn-bg);
+  color: var(--color-btn-text);
   font-size: 1.2rem;
   cursor: pointer;
   box-shadow: var(--shadow);
@@ -649,6 +658,8 @@ section {
 }
 
 .scroll-top:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
   box-shadow: var(--shadow-hover);
 }
 
