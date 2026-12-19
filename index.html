@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: 모바일에서 화면 폭에 맞춰 보이게 함 (반응형 필수) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문지영 | 포트폴리오</title>
+  <!-- 웹 폰트(Google Fonts): 영문 제목 Montserrat, 한글 Noto Sans KR (과제에서 허용) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+  <!-- 외부 스타일시트 연결 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: HTML을 다 읽은 뒤에 JS 실행 -->
+  <script src="js/main.js" defer></script>
+</head>
+
+<!-- body 구조: header(머리) + main(본문) + footer(바닥) => 시맨틱 마크업 -->
+<body>
+
+  <!-- ===== HEADER: 맨 위 영역 ===== -->
+  <header class="header">
+    <!-- nav: 이동 메뉴. CSS Flexbox로 로고는 왼쪽, 메뉴는 오른쪽 -->
+    <nav class="nav">
+      <!-- #hero = 이 페이지의 id="hero"로 이동 (앵커 링크) -->
+      <a href="#hero" class="logo">m00n240</a>
+
+      <!-- ★ #이름 = 아래 section의 id와 똑같이 -->
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-buttons">
+        <!-- button = 스위치(누르면 그 자리에서 바뀜) -->
+        <!-- id = 하나뿐인 이름표(JS가 찾을 때 씀) -->
+        <!-- aria-label = 화면낭독기가 읽어 주는 설명(화면엔 안 보임) -->
+        <!-- ★ onclick 금지. 동작은 JS 파일에서 연결 -->
+        <button id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">🌙</button>
+        <!-- aria-expanded = 메뉴가 열렸는지(true/false) 화면낭독기에 알려 줌 -->
+        <button id="menu-toggle" class="icon-btn hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN: 핵심 내용 (페이지에 1개만) ===== -->
+  <main>
+    <!-- section = 주제가 있는 구역. id = 메뉴가 찾아오는 이름표 -->
+
+    <!-- Hero: 첫 화면 -->
+    <section id="hero" class="hero">
+      <!-- h1 = 가장 큰 제목. 페이지에 1번만 -->
+      <!-- data-text = 타이핑 효과(보너스)로 보여 줄 문장 -->
+      <h1 class="hero-title" id="typing" data-text="안녕하세요. 문지영입니다.">안녕하세요. 문지영입니다.</h1>
+      <!-- p = 일반 글 -->
+      <p class="hero-desc">배운 것을 직접 만들어 보며 기록하는 공간입니다.</p>
+      <!-- 이동하는 버튼이라 a 사용. class = 여러 개에 같이 붙이는 이름표 -->
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact</a>
+      </div>
+    </section>
+
+    <!-- About: 자기소개 -->
+    <!-- class="reveal" = 스크롤해서 화면에 들어오면 나타나는 애니메이션 대상 -->
+    <section id="about" class="section reveal">
+      <!-- h2 = 섹션 제목 -->
+      <h2 class="section-title">About Me</h2>
+      <div class="about-content">
+        <!-- img: ★ 경로 앞에 / 금지. alt = 사진 설명 -->
+        <img src="images/profile.svg" alt="문지영 프로필 사진" class="profile-img">
+        <div class="about-text">
+          <p>컴퓨터공학을 공부하며 웹과 앱 개발을 익히고 있습니다.</p>
+          <p>작은 프로젝트라도 끝까지 완성하는 것을 목표로 하고 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills: 기술 목록 -->
+    <section id="skills" class="section reveal">
+      <h2 class="section-title">Skills</h2>
+      <!-- ul = 목록, li = 항목 -->
+      <ul class="skill-list">
+        <li class="skill">HTML</li>
+        <li class="skill">CSS</li>
+        <li class="skill">JavaScript</li>
+        <li class="skill">Python</li>
+        <li class="skill">Java</li>
+        <li class="skill">C++</li>
+        <li class="skill">Kotlin</li>
+        <li class="skill">Git</li>
+      </ul>
+    </section>
+
+    <!-- Projects: GitHub 저장소 카드 -->
+    <section id="projects" class="section reveal">
+      <h2 class="section-title">Projects</h2>
+
+      <!-- 언어별 필터 버튼(보너스). 버튼은 JS가 저장소 언어를 보고 만들어 넣음 -->
+      <div class="filter-bar" id="filter-bar"></div>
+
+      <!-- div = 의미 없는 빈 상자. JS가 상태에 따라 로딩/카드/에러/빈 화면을 채워 넣는 곳 -->
+      <div id="project-list" class="project-list">
+        <p class="status-message">로딩 중...</p>
+      </div>
+    </section>
+
+    <!-- Contact: 문의 폼 -->
+    <section id="contact" class="section reveal">
+      <h2 class="section-title">Contact</h2>
+      <!-- novalidate = 브라우저 기본 검사 끄기(JS로 직접 검사) -->
+      <form id="contact-form" class="contact-form" novalidate>
+
+        <div class="form-group">
+          <!-- label = 입력창 이름표. ★ for 값 = input의 id 값 -->
+          <label for="name">이름</label>
+          <input type="text" id="name" name="name" placeholder="이름을 입력하세요">
+          <!-- 에러 메시지가 들어갈 자리 (입력칸 바로 아래) -->
+          <p class="error-message" id="name-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="email">이메일</label>
+          <input type="email" id="email" name="email" placeholder="example@email.com">
+          <p class="error-message" id="email-error"></p>
+        </div>
+
+        <div class="form-group">
+          <!-- textarea = 여러 줄 입력칸 -->
+          <label for="message">메시지</label>
+          <textarea id="message" name="message" rows="5" placeholder="하고 싶은 말을 적어 주세요"></textarea>
+          <p class="error-message" id="message-error"></p>
+        </div>
+
+        <!-- submit = 폼 제출 버튼 -->
+        <button type="submit" class="btn btn-primary">Send</button>
+        <!-- 성공 메시지가 들어갈 자리 -->
+        <p class="success-message" id="form-success"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER: 맨 아래 영역 ===== -->
+  <footer class="footer">
+    <!-- &copy; = © 기호 -->
+    <p>&copy; 2026 문지영</p>
+    <ul class="social-links">
+      <li><a href="https://github.com/m00n240" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </footer>
+
+  <!-- 맨 위로 가기 버튼: 300px 넘게 스크롤하면 나타남 -->
+  <button id="scroll-top" class="scroll-top" aria-label="맨 위로 이동">↑</button>
+
+</body>
+</html>
