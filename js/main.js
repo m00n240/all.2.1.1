@@ -56,7 +56,8 @@ let theme = getInitialTheme();
 // 화면 그리기: 상태를 보고 화면을 맞춘다
 const renderTheme = () => {
   root.setAttribute("data-theme", theme);
-  themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  // 스위치 손잡이 위치는 CSS가 [data-theme="dark"]를 보고 옮김 → JS는 상태만 알려 줌
+  themeToggle.setAttribute("aria-pressed", theme === "dark");
   themeToggle.setAttribute("aria-label", theme === "dark" ? "라이트모드 전환" : "다크모드 전환");
 };
 

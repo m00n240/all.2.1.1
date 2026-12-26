@@ -43,7 +43,11 @@
         <!-- id = 하나뿐인 이름표(JS가 찾을 때 씀) -->
         <!-- aria-label = 화면낭독기가 읽어 주는 설명(화면엔 안 보임) -->
         <!-- ★ onclick 금지. 동작은 JS 파일에서 연결 -->
-        <button id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">🌙</button>
+        <!-- 다크 모드 스위치: 동그란 손잡이(knob)가 좌우로 움직임. 위치는 CSS가 data-theme을 보고 정함 -->
+        <!-- aria-pressed = 스위치가 켜졌는지(다크 모드인지) 화면낭독기에 알려 줌 -->
+        <button id="theme-toggle" class="theme-switch" aria-label="다크모드 전환" aria-pressed="false">
+          <span class="switch-knob" aria-hidden="true"></span>
+        </button>
         <!-- aria-expanded = 메뉴가 열렸는지(true/false) 화면낭독기에 알려 줌 -->
         <button id="menu-toggle" class="icon-btn hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">☰</button>
       </div>

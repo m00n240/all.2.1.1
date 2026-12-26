@@ -2,6 +2,7 @@
    style.css : 페이지의 "디자인"만 담당
    - 색·글꼴·간격은 1번 CSS 변수에서 한 번에 관리
    - 모바일 화면을 기본으로 작성하고, 14번 미디어 쿼리에서 큰 화면용으로 덧붙임
+   - 레이아웃: 떠 있는 알약 모양 메뉴 + 왼쪽 정렬 Hero + 넓은 화면에서는 섹션을 "챕터"처럼 2단(번호·제목 | 내용)으로 배치
    - 동작(클릭·스크롤 등)은 js/main.js가 클래스(.active, .show 등)를 붙이고 떼는 방식으로 연결
    ========================================================= */
 
@@ -50,7 +51,9 @@
 
   /* 기타 */
   --radius: 10px;
+  --radius-pill: 999px;           /* 알약 모양(메뉴 바, 스위치) */
   --header-height: 64px;
+  --chapter-width: 220px;         /* 넓은 화면에서 섹션 왼쪽(번호·제목) 칸 너비 */
   --transition: 0.3s ease;
 }
 
@@ -112,58 +115,64 @@ img {
 
 /* 고정된 header에 섹션 제목이 가려지지 않게 위쪽 여백 */
 section {
-  scroll-margin-top: var(--header-height);
+  scroll-margin-top: calc(var(--header-height) + var(--space-sm));
 }
 
 /* =========================================================
    3. 헤더 & 네비게이션 (Flexbox)
+   - 화면 위에 "떠 있는" 알약 모양 메뉴 바
    - 모바일 퍼스트: 기본은 모바일 모양
    ========================================================= */
 .header {
   position: fixed;
-  top: 0;
+  top: var(--space-xs);
   left: 0;
   width: 100%;
   z-index: 100;
-  background-color: transparent;
-  transition: background-color var(--transition), box-shadow var(--transition);
+  padding: 0 var(--space-xs);
 }
 
-/* 60px 넘게 스크롤하면 JS가 .scrolled를 붙임 → 배경색 변경 */
-.header.scrolled {
+.nav {
+  position: relative;               /* 모바일 메뉴 상자의 기준 위치 */
+  display: flex;                    /* 가로로 나란히 */
+  justify-content: space-between;   /* 로고는 왼쪽, 나머지는 오른쪽 */
+  align-items: center;              /* 세로 가운데 */
+  height: calc(var(--header-height) - 8px);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 var(--space-xs) 0 var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+/* 60px 넘게 스크롤하면 JS가 .scrolled를 붙임 → 알약 바에 배경색·테두리·그림자 생김 */
+.header.scrolled .nav {
+  border-color: var(--color-border);
   background-color: var(--color-header-scrolled);
   box-shadow: var(--shadow);
 }
 
-.nav {
-  display: flex;                    /* 가로로 나란히 */
-  justify-content: space-between;   /* 로고는 왼쪽, 나머지는 오른쪽 */
-  align-items: center;              /* 세로 가운데 */
-  height: var(--header-height);
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 var(--space-sm);
-}
-
 .logo {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-/* 모바일: 메뉴는 숨겨 두고 햄버거로 열기 */
+/* 모바일: 메뉴는 숨겨 두고 햄버거로 열기 (알약 바 아래에 둥근 상자로 펼쳐짐) */
 .nav-menu {
   display: none;
   position: absolute;
-  top: var(--header-height);
+  top: calc(100% + var(--space-xs));
   left: 0;
   right: 0;
   flex-direction: column;
   gap: var(--space-sm);
   padding: var(--space-md);
-  border-bottom: 1px solid var(--color-border);
-  background-color: var(--color-bg);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) * 2);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-hover);
 }
 
 /* 햄버거 클릭 → JS가 .active 토글 → 메뉴 보임 */
@@ -185,6 +194,7 @@ section {
 
 .nav-buttons {
   display: flex;
+  align-items: center;
   gap: var(--space-xs);
 }
 
@@ -192,7 +202,7 @@ section {
   width: 40px;
   height: 40px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: 50%;
   background-color: var(--color-card);
   background-image: var(--surface);
   color: var(--color-text);
@@ -213,6 +223,53 @@ section {
   transform: translateY(1px);
 }
 
+/* 다크 모드 스위치: 알약 모양 홈(track) + 좌우로 움직이는 손잡이(knob) */
+.theme-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-soft);
+  box-shadow: var(--shadow-inset);   /* 홈처럼 들어간 느낌 */
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.theme-switch:hover {
+  border-color: var(--color-accent);
+}
+
+.switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  background-image: var(--gloss);
+  box-shadow: var(--btn-shadow);
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+/* 다크 모드일 때: 손잡이가 오른쪽으로 이동하고, 가운데가 빈 고리 모양으로 바뀜 */
+[data-theme="dark"] .switch-knob {
+  transform: translateX(24px);
+  background-color: transparent;
+  background-image: none;
+  box-shadow: inset 0 0 0 4px var(--color-primary);
+}
+
+.theme-switch:focus-visible,
+.icon-btn:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 /* =========================================================
    4. 공통 버튼
    ========================================================= */
@@ -220,7 +277,7 @@ section {
   display: inline-block;
   padding: 0.8rem 1.7rem;
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 500;
@@ -262,27 +319,43 @@ section {
 
 /* =========================================================
    5. Hero
+   - 가운데 정렬 대신 왼쪽 정렬, 오른쪽 위에 흐릿한 라벤더 빛 장식(::before)
    ========================================================= */
 .hero {
+  position: relative;
+  isolation: isolate;   /* 장식(::before)이 Hero 뒤에만 깔리게 */
+  overflow: hidden;     /* 장식이 화면 밖으로 나가도 가로 스크롤이 생기지 않게 */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
   gap: var(--space-md);
-  padding: var(--header-height) var(--space-md) var(--space-lg);
-  background-color: var(--color-bg-soft);
-  background-image: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-soft) 100%);
-  border-bottom: 1px solid var(--color-border);
+  /* 배경 장식은 화면 끝까지, 글은 다른 섹션과 같은 1100px 폭 안에 오도록 좌우 여백 계산 */
+  --hero-side: max(var(--space-md), calc((100% - 1100px) / 2 + var(--space-md)));
+  padding: calc(var(--header-height) + var(--space-lg)) var(--hero-side) var(--space-lg);
+}
+
+/* 장식용 빛 덩어리 (내용이 아니라서 HTML이 아니라 CSS로만 그림) */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  right: -30%;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent) 0%, transparent 65%);
+  opacity: 0.35;
 }
 
 .hero-title {
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
-  min-height: 2.7em; /* 타이핑 중에 높이가 흔들리지 않게 */
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  min-height: 2.5em; /* 타이핑 중에 높이가 흔들리지 않게 */
 }
 
 /* 타이핑 효과의 깜빡이는 커서 */
@@ -300,6 +373,8 @@ section {
 
 .hero-desc {
   max-width: 480px;
+  padding-left: var(--space-sm);
+  border-left: 3px solid var(--color-accent);
   color: var(--color-text-soft);
   letter-spacing: 0.01em;
 }
@@ -307,24 +382,42 @@ section {
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-sm);
 }
 
 /* =========================================================
-   6. 섹션 공통
+   6. 섹션 공통 ("챕터" 모양)
+   - 섹션 제목 앞에 01, 02 … 번호를 CSS counter로 자동으로 붙임 (HTML은 그대로)
+   - 섹션 사이에 가는 구분선
    ========================================================= */
+main {
+  counter-reset: chapter;   /* 번호 세기 시작 */
+}
+
 .section {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 6rem var(--space-md);
+  padding: var(--space-xl) var(--space-md);
+  border-top: 1px solid var(--color-border);
+  counter-increment: chapter;   /* 섹션마다 번호 +1 */
 }
 
 .section-title {
   font-size: 1.8rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin-bottom: var(--space-lg);
+}
+
+/* 제목 위 작은 번호 (01, 02 …) */
+.section-title::before {
+  content: counter(chapter, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
 }
 
 /* 제목 아래 짧은 빛나는 선 */
@@ -376,9 +469,9 @@ section {
 }
 
 .skill {
-  padding: 0.45rem 1.1rem;
+  padding: 0.55rem 1.3rem;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   background-color: var(--color-card);
   background-image: var(--surface);
   font-size: 0.92rem;
@@ -407,7 +500,7 @@ section {
 .filter-btn {
   padding: 0.35rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   background-color: var(--color-card);
   background-image: var(--surface);
   color: var(--color-text);
@@ -447,6 +540,7 @@ section {
   border-radius: var(--radius);
   background-color: var(--color-card);
   background-image: var(--surface);   /* 위가 밝은 반질한 면 */
+  border-top: 3px solid var(--color-accent);   /* 카드 위쪽 포인트 선 */
   box-shadow: var(--shadow);
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
@@ -588,7 +682,9 @@ section {
   flex-direction: column;
   align-items: center;
   gap: var(--space-xs);
-  padding: var(--space-lg) var(--space-sm);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
   border-top: 1px solid var(--color-border);
   color: var(--color-text-soft);
   font-size: 0.85rem;
@@ -670,7 +766,7 @@ section {
    [단계별 변화]
    - 기본(~767px, 모바일): 햄버거 메뉴, 세로 1열 배치
    - 768px~(태블릿): 가로 메뉴 표시·햄버거 숨김, About을 사진+글 가로 배치
-   - 1024px~(데스크톱): 제목 글자를 더 크게 키워 넓은 화면에 맞춤
+   - 1024px~(데스크톱): 섹션을 "챕터" 2단으로(왼쪽 번호·제목은 따라 내려오고, 오른쪽에 내용), 제목 글자 더 크게
    - 프로젝트 카드 열 수는 Grid auto-fit이 화면 폭에 맞춰 자동으로 1~3열
    ========================================================= */
 
@@ -695,12 +791,30 @@ section {
   }
 
   .nav {
-    padding: 0 var(--space-md);
+    padding: 0 var(--space-xs) 0 var(--space-lg);
+  }
+
+  .hero {
+    --hero-side: max(var(--space-lg), calc((100% - 1100px) / 2 + var(--space-lg)));
+  }
+
+  .hero::before {
+    right: 0;
   }
 
   .hero-title {
-    font-size: 2.8rem;
-    min-height: 1.35em;
+    font-size: 3rem;
+    min-height: 1.25em;
+  }
+
+  .section {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .footer {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-lg);
   }
 
   .section-title {
@@ -721,6 +835,31 @@ section {
 /* 데스크톱: 1024px 이상 */
 @media (min-width: 1024px) {
   .hero-title {
-    font-size: 3.2rem;
+    font-size: 3.6rem;
+  }
+
+  /* 챕터 2단: 왼쪽 칸 = 번호와 제목, 오른쪽 칸 = 나머지 내용 전부 */
+  .section {
+    display: grid;
+    grid-template-columns: var(--chapter-width) minmax(0, 1fr);
+    column-gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .section > :not(.section-title) {
+    grid-column: 2;
+  }
+
+  /* 제목은 왼쪽 칸에 두고, 스크롤해도 섹션이 끝날 때까지 화면 위쪽에 붙어 따라옴 */
+  .section-title {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-md));
+    margin-bottom: 0;
+  }
+
+  .about-content {
+    justify-content: flex-start;
   }
 }
