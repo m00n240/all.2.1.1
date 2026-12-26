@@ -253,7 +253,7 @@ contactForm.addEventListener("submit", (event) => {
   }
 
   // 통과: 성공 메시지 + 폼 비우기 + 상태 초기화
-  formSuccess.textContent = `${name.value.trim()}님, 메시지가 전송되었습니다. 감사합니다!`;
+  formSuccess.textContent = `${name.value.trim()}님, 메시지 작성이 완료되었습니다. 감사합니다!`;
   contactForm.reset();
   formState.submitted = false;
 });
